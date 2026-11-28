@@ -1,3 +1,6 @@
+const GH = "https://github.com" + "/lazeyka";
+const SITE = "https://lazeyka.com";
+
 const WIKI_DATA = [
   {
     id: "networking",
@@ -7,16 +10,14 @@ const WIKI_DATA = [
     items: [
       {
         title: "Установка и управление AmneziaWG 3.1 в Docker на Ubuntu",
-        // Укажите путь к вашему .md-файлу: либо локальный (например, "docs/amneziawg.md"),
-        // либо полную ссылку на любой ваш файл на GitHub:
-        md: "https://github.com",
+        md: `${GH}/amneziawg-go/blob/master/README.md`,
         tag: "wiki .md",
         bold: true,
         description: "Пошаговое руководство по развёртыванию сервера AmneziaWG 3.1 по SSH из собственных форков, скрипты управления клиентами, защита от утечек IPv6, бэкап и перенос на другой VPS."
       },
       {
         title: "Shadowsocks-Cloak-Installer",
-        md: "https://github.com",
+        md: `${GH}/Shadowsocks-Cloak-Installer/blob/master/README.md`,
         tag: "wiki .md",
         description: "Скрипт автоматической установки связки Shadowsocks и плагина маскировки Cloak на сервер."
       }
@@ -30,14 +31,14 @@ const WIKI_DATA = [
     items: [
       {
         title: "Hoverboard — заметки и документация",
-        url: "https://lazeyka.com",
+        url: `${SITE}/hoverboard/`,
         tag: "subpage",
         external: false,
         description: "Материалы по прошивке и настройке контроллеров гироскутеров."
       },
       {
         title: "hoverboard-firmware-hack-FOC",
-        md: "https://github.com",
+        md: `${GH}/hoverboard-firmware-hack-FOC/blob/master/README.md`,
         tag: "wiki .md",
         description: "Альтернативная прошивка с векторным управлением (Field Oriented Control) для плат гироскутеров."
       }
@@ -51,7 +52,7 @@ const WIKI_DATA = [
     items: [
       {
         title: "Enrules — правила английского языка",
-        url: "https://lazeyka.com",
+        url: `${SITE}/enrules/`,
         tag: "subpage",
         external: false,
         description: "Конспект правил, грамматики и примеров по английскому языку (репозиторий lazeyka/enrules)."
@@ -66,21 +67,21 @@ const WIKI_DATA = [
     items: [
       {
         title: "lazeyka/amneziawg-go",
-        url: "https://github.com",
+        url: `${GH}/amneziawg-go`,
         tag: "GitHub",
         external: true,
         description: "Форк основного движка протокола AmneziaWG на Go."
       },
       {
         title: "lazeyka/amneziawg-tools",
-        url: "https://github.com",
+        url: `${GH}/amneziawg-tools`,
         tag: "GitHub",
         external: true,
         description: "Форк консольных утилит awg и awg-quick."
       },
       {
         title: "lazeyka/aircrack-ng",
-        url: "https://github.com",
+        url: `${GH}/aircrack-ng`,
         tag: "GitHub",
         external: true,
         description: "Набор утилит для аудита безопасности беспроводных сетей Wi-Fi."
