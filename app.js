@@ -133,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const blobMatch = docParam.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
     if (blobMatch) {
       const [, user, repo, path] = blobMatch;
-      rawUrl = `https://githubusercontent.com{user}/${repo}/${path}`;
+      rawUrl = "https://raw." + `://githubusercontent.com{user}/${repo}/${path}`;
       githubUrl = docParam;
     } else if (!/^https?:\/\//i.test(docParam)) {
       // Локальный файл внутри репозитория lazeyka.github.io
