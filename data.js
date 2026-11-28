@@ -32,7 +32,7 @@ const WIKI_DATA = [
       {
         title: "Hoverboard — заметки и документация",
         url: `${GH}/hoverboard/blob/main/README.md`,
-        tag: "subpage",
+        tag: "wiki .md",
         external: false,
         description: "Материалы по прошивке и настройке контроллеров гироскутеров."
       },
