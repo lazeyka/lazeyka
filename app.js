@@ -1,9 +1,3 @@
-//Как теперь пользоваться
-//Для файлов в других репозиториях:** просто указывайте в `data.js` обычную ссылку с GitHub (например, `md: "https://github.com/lazeyka/amneziawg-go/blob/master/README.md"`).
-//Для собственных инструкций в репозитории сайта (`lazeyka.github.io`):** создайте папку `docs/`, положите туда `amneziawg.md` и укажите в `data.js` строчку `md: "docs/amneziawg.md"`. Статья откроется по постоянной ссылке `https://lazeyka.com/?doc=docs/amneziawg.md`.
-
-
-
 document.addEventListener("DOMContentLoaded", () => {
   const homeView = document.getElementById("homeView");
   const readerView = document.getElementById("readerView");
@@ -190,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // выносим его в шапку страницы в стиле Википедии, чтобы не дублировать
       const h1Match = mdText.match(/^\s*#\s+(.+?)\s*\n/);
       if (h1Match) {
-        docTitle.textContent = h1Match[1];
+        docTitle.textContent = h1Match.replace(/^\s*#\s+/, "").trim();
         mdText = mdText.replace(/^\s*#\s+(.+?)\s*\n/, "");
       }
 
