@@ -1,0 +1,539 @@
+:root {
+  --bg-page: #f6f6f6;
+  --bg-content: #ffffff;
+  --bg-box: #f8f9fa;
+  --border-wiki: #a2a9b1;
+  --border-vector: #a7d7f9;
+  --text-main: #202122;
+  --text-muted: #54595d;
+  --link-color: #3366cc;
+  --link-hover: #447ff5;
+  --link-visited: #795cb2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none !important;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: var(--link-hover);
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+/* Внешняя ссылка на GitHub (иконка как в Википедии) */
+a.ext::after {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-left: 4px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2336c' d='M6 1h5v5L8.86 3.85 4.7 8 4 7.3l4.15-4.16L6 1ZM2 3h2v1H2v6h6V8h1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Макет страницы */
+.mw-page-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Левая панель навигации */
+.mw-sidebar {
+  width: 176px;
+  flex-shrink: 0;
+  padding: 16px 12px 16px 16px;
+  font-size: 12px;
+}
+
+.mw-logo {
+  display: block;
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--text-main) !important;
+  text-decoration: none !important;
+}
+
+.mw-logo-circle {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #dcdcdc 70%, #b8b8b8);
+  border: 1px solid var(--border-wiki);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Linux Libertine", "Georgia", "Times", serif;
+  font-size: 42px;
+  font-weight: bold;
+  color: #202122;
+  box-shadow: inset -4px -4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.mw-logo-title {
+  font-family: "Linux Libertine", "Georgia", "Times", serif;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mw-logo-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.portal {
+  margin-bottom: 16px;
+}
+
+.portal h3 {
+  margin: 0 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #c8ccd1;
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--text-muted);
+}
+
+.portal ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.portal li {
+  padding: 3px 0;
+}
+
+/* Правая часть: шапка + контент */
+.mw-main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Верхняя панель с вкладками и поиском */
+.mw-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 12px 24px 0 0;
+  height: 64px;
+}
+
+.vector-tabs {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.vector-tabs li {
+  border: 1px solid var(--border-vector);
+  border-bottom: none;
+  background-color: #ffffff;
+  padding: 6px 12px;
+  font-size: 13px;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 2;
+}
+
+.vector-tabs li.inactive {
+  background: linear-gradient(to bottom, #ffffff 0%, #f3f3f3 100%);
+  border-color: transparent;
+  border-left: 1px solid var(--border-vector);
+  z-index: 1;
+}
+
+.mw-search-box {
+  padding-bottom: 8px;
+}
+
+.mw-search-input {
+  width: 260px;
+  padding: 5px 8px;
+  font-size: 13px;
+  border: 1px solid var(--border-wiki);
+  border-radius: 2px;
+  background-color: #ffffff;
+  color: var(--text-main);
+}
+
+.mw-search-input:focus {
+  outline: none;
+  border-color: var(--link-color);
+  box-shadow: inset 0 0 0 1px var(--link-color);
+}
+
+/* Основное белое полотно статьи */
+.mw-body {
+  flex: 1;
+  background-color: var(--bg-content);
+  border: 1px solid var(--border-vector);
+  border-right: none;
+  padding: 20px 28px 36px;
+}
+
+h1.firstHeading {
+  font-family: "Linux Libertine", "Georgia", "Times", serif;
+  font-size: 28.8px;
+  font-weight: normal;
+  line-height: 1.3;
+  margin: 0 0 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-wiki);
+}
+
+.siteSub {
+  font-size: 12.8px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-family: "Linux Libertine", "Georgia", "Times", serif;
+  font-size: 21px;
+  font-weight: normal;
+  line-height: 1.3;
+  margin: 24px 0 10px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--border-wiki);
+  overflow: hidden;
+}
+
+h3 {
+  font-size: 16.5px;
+  font-weight: bold;
+  margin: 18px 0 6px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+/* Правый инфобокс */
+.infobox {
+  float: right;
+  clear: right;
+  width: 270px;
+  margin: 0 0 16px 22px;
+  padding: 6px;
+  background-color: var(--bg-box);
+  border: 1px solid var(--border-wiki);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.infobox-title {
+  background-color: #eaecf0;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 6px;
+  margin-bottom: 6px;
+}
+
+.infobox table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.infobox th {
+  text-align: left;
+  vertical-align: top;
+  padding: 4px 6px;
+  width: 38%;
+  color: var(--text-muted);
+}
+
+.infobox td {
+  padding: 4px 6px;
+  vertical-align: top;
+}
+
+/* Блок «Содержание» */
+.toc {
+  display: inline-block;
+  min-width: 220px;
+  max-width: 100%;
+  margin: 8px 0 16px;
+  padding: 10px 16px;
+  background-color: var(--bg-box);
+  border: 1px solid var(--border-wiki);
+  font-size: 13px;
+}
+
+.toc-title {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc li {
+  margin: 3px 0;
+}
+
+.toc li.toc-sub {
+  padding-left: 16px;
+  font-size: 12.5px;
+}
+
+.toc-number {
+  color: var(--text-main);
+  margin-right: 4px;
+}
+
+/* Списки статей и примечания */
+ul.article-list {
+  margin: 6px 0 14px 20px;
+  padding: 0;
+}
+
+ul.article-list li {
+  margin-bottom: 8px;
+}
+
+.item-meta {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.tag-md {
+  display: inline-block;
+  padding: 0 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  background-color: #eaecf0;
+  border: 1px solid #c8ccd1;
+  border-radius: 2px;
+  margin-left: 4px;
+}
+
+/* Плашка-примечание (Ambox в стиле Википедии) */
+.ambox {
+  margin: 14px 0;
+  padding: 10px 14px;
+  background-color: var(--bg-box);
+  border: 1px solid var(--border-wiki);
+  border-left: 4px solid #3366cc;
+  font-size: 13px;
+}
+
+/* Стили встроенного просмотрщика Markdown */
+.reader-breadcrumb {
+  font-size: 12.5px;
+  margin-bottom: 10px;
+}
+
+.markdown-body {
+  max-width: 960px;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 6px 0 14px 24px;
+  padding: 0;
+}
+
+.markdown-body li {
+  margin-bottom: 5px;
+}
+
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid #c8ccd1;
+  margin: 20px 0;
+}
+
+.markdown-body blockquote {
+  margin: 12px 0;
+  padding: 8px 14px;
+  background-color: var(--bg-box);
+  border-left: 4px solid var(--border-wiki);
+  color: var(--text-muted);
+}
+
+.markdown-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Строчный код */
+.markdown-body code,
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 12.5px;
+  background-color: #f8f9fa;
+  border: 1px solid #eaecf0;
+  border-radius: 2px;
+  padding: 1px 4px;
+  color: #111;
+}
+
+/* Многострочные блоки кода с кнопкой копирования */
+.code-block-wrapper {
+  position: relative;
+  margin: 12px 0 16px;
+}
+
+.markdown-body pre {
+  margin: 0;
+  padding: 12px 14px;
+  background-color: #f8f9fa;
+  border: 1px solid #eaecf0;
+  border-radius: 2px;
+  overflow-x: auto;
+  line-height: 1.45;
+}
+
+.markdown-body pre code {
+  border: none;
+  padding: 0;
+  background: transparent;
+  font-size: 12.5px;
+}
+
+.copy-code-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-family: inherit;
+  color: var(--text-muted);
+  background-color: #ffffff;
+  border: 1px solid var(--border-wiki);
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+
+.copy-code-btn:hover {
+  opacity: 1;
+  background-color: #eaecf0;
+  color: var(--text-main);
+}
+
+.copy-code-btn.copied {
+  border-color: #14866d;
+  color: #14866d;
+  font-weight: bold;
+}
+
+/* Таблицы в стиле Википедии (wikitable) */
+.markdown-body table {
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 13px;
+  background-color: var(--bg-box);
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--border-wiki);
+  padding: 6px 10px;
+}
+
+.markdown-body th {
+  background-color: #eaecf0;
+  text-align: left;
+}
+
+/* Категории внизу страницы */
+.catlinks {
+  margin-top: 28px;
+  padding: 8px 12px;
+  background-color: var(--bg-box);
+  border: 1px solid var(--border-wiki);
+  font-size: 13px;
+}
+
+/* Футер */
+.mw-footer {
+  padding: 14px 28px 24px 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.hidden-by-search {
+  display: none !important;
+}
+
+/* Адаптивность для смартфонов */
+@media (max-width: 768px) {
+  .mw-page-container {
+    flex-direction: column;
+  }
+  .mw-sidebar {
+    width: 100%;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-vector);
+  }
+  .mw-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    margin-bottom: 10px;
+  }
+  .mw-logo-circle {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+    margin: 0;
+  }
+  .portal {
+    display: none;
+  }
+  .mw-head {
+    padding: 8px 16px 0;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mw-search-input {
+    width: 100%;
+  }
+  .mw-body {
+    padding: 16px;
+    border-left: none;
+  }
+  .infobox {
+    float: none;
+    width: 100%;
+    margin: 0 0 16px 0;
+  }
+}
