@@ -16,14 +16,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const sourceTabLink = document.getElementById("sourceTabLink");
   const docGithubBottom = document.getElementById("docGithubBottom");
 
-  const DEFAULT_REPO_URL = "https://github.com" + "/lazeyka/lazeyka.github.io";
+  const DEFAULT_REPO_URL = "https://github.com" + "/lazeyka/lazeyka";
 
   // 1. Построение главной страницы из WIKI_DATA
   function renderHome() {
     if (!Array.isArray(WIKI_DATA)) return;
 
     WIKI_DATA.forEach((section, index) => {
-      // Левая боковая панель
       const navLi = document.createElement("li");
       const navLink = document.createElement("a");
       navLink.href = `?#${section.id}`;
@@ -37,7 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
       navLi.appendChild(navLink);
       sidebarNav.appendChild(navLi);
 
-      // Блок «Содержание» главной страницы
       const tocLi = document.createElement("li");
       const tocLink = document.createElement("a");
       tocLink.href = `#${section.id}`;
@@ -51,7 +49,6 @@ document.addEventListener("DOMContentLoaded", () => {
       tocLi.appendChild(tocLink);
       tocList.appendChild(tocLi);
 
-      // Секция со статьями
       const sectionEl = document.createElement("section");
       sectionEl.className = "wiki-section";
       sectionEl.id = section.id;
@@ -70,7 +67,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const link = document.createElement("a");
 
         if (item.md) {
-          // Ссылка открывается во встроенном просмотрщике
           link.href = `?doc=${encodeURIComponent(item.md)}`;
           link.addEventListener("click", (e) => {
             e.preventDefault();
@@ -116,7 +112,6 @@ document.addEventListener("DOMContentLoaded", () => {
       sectionEl.appendChild(ul);
       sectionsContainer.appendChild(sectionEl);
 
-      // Категории внизу
       catLinks.appendChild(document.createTextNode(index > 0 ? " | " : " "));
       const catLink = document.createElement("a");
       catLink.href = `#${section.id}`;
@@ -136,7 +131,6 @@ document.addEventListener("DOMContentLoaded", () => {
       rawUrl = "https://raw." + `://githubusercontent.com{user}/${repo}/${path}`;
       githubUrl = docParam;
     } else if (!/^https?:\/\//i.test(docParam)) {
-      // Локальный файл внутри репозитория lazeyka.github.io
       const cleanPath = docParam.replace(/^\/+/, "");
       rawUrl = cleanPath;
       githubUrl = `${DEFAULT_REPO_URL}/blob/main/${cleanPath}`;
@@ -145,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return { rawUrl, githubUrl };
   }
 
-  // 3. Поиск названия статьи в data.js, если оно не передано явно
+  // 3. Поиск названия статьи в data.js
   function findTitleByDoc(docParam) {
     if (!Array.isArray(WIKI_DATA)) return null;
     for (const sec of WIKI_DATA) {
@@ -180,27 +174,20 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       let mdText = await response.text();
 
-      // Если в самом начале Markdown есть заголовок первого уровня (# Заголовок),
-      // выносим его в шапку страницы в стиле Википедии, чтобы не дублировать
       const h1Match = mdText.match(/^\s*#\s+(.+?)\s*\n/);
       if (h1Match) {
-        docTitle.textContent = h1Match.replace(/^\s*#\s+/, "").trim();
+        docTitle.textContent = h1Match[1];
         mdText = mdText.replace(/^\s*#\s+(.+?)\s*\n/, "");
       }
 
       document.title = `${docTitle.textContent} — Lazeyka`;
 
-      // Парсинг Markdown и безопасная очистка HTML
       const rawHtml = marked.parse(mdText, { gfm: true, breaks: false });
       markdownContent.innerHTML = DOMPurify.sanitize(rawHtml);
 
-      // Построение оглавления (TOC) по заголовкам H2 и H3
       buildDocumentToc();
-
-      // Добавление кнопок «Копировать» ко всем блокам кода
       enhanceCodeBlocks();
 
-      // Ссылки внутри статьи открываются в новой вкладке, если ведут наружу
       markdownContent.querySelectorAll("a[href]").forEach(a => {
         const href = a.getAttribute("href");
         if (/^https?:\/\//i.test(href) && !href.startsWith("https://lazeyka.com")) {
@@ -221,7 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 5. Генерация блока «Содержание» по заголовкам внутри открытой статьи
+  // 5. Генерация блока «Содержание» по заголовкам внутри статьи
   function buildDocumentToc() {
     const headings = markdownContent.querySelectorAll("h2, h3");
     if (headings.length < 2) return;
@@ -259,7 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
     docToc.classList.remove("hidden");
   }
 
-  // 6. Кнопка «Копировать» для всех блоков <pre><code>
+  // 6. Кнопка «Копировать» для блоков кода
   function enhanceCodeBlocks() {
     markdownContent.querySelectorAll("pre").forEach(pre => {
       const wrapper = document.createElement("div");
@@ -309,7 +296,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Обработчики кнопок возврата на главную
   ["backToHomeBtn", "backToHomeBottom", "logoHomeLink", "navHomeLink"].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
@@ -322,7 +308,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Поддержка кнопок «Назад» / «Вперёд» в браузере
   window.addEventListener("popstate", () => {
     const params = new URLSearchParams(window.location.search);
     const doc = params.get("doc");
@@ -336,7 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 8. Живой поиск (работает на главной, а при вводе из режима чтения возвращает к результатам)
+  // 8. Живой поиск
   searchInput.addEventListener("input", function () {
     const query = this.value.trim().toLowerCase();
 
@@ -358,7 +343,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Инициализация при загрузке
   renderHome();
 
   const initialDoc = new URLSearchParams(window.location.search).get("doc");
@@ -366,4 +350,3 @@ document.addEventListener("DOMContentLoaded", () => {
     openDocument(initialDoc);
   }
 });
-
