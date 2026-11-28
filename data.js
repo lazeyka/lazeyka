@@ -52,9 +52,9 @@ const WIKI_DATA = [
     items: [
       {
         title: "Enrules — правила английского языка",
-        url: `${SITE}/enrules/`,
+        url: `https://enrules.com/`,
         tag: "subpage",
-        external: false,
+        external: true,
         description: "Конспект правил, грамматики и примеров по английскому языку (репозиторий lazeyka/enrules)."
       }
     ]
