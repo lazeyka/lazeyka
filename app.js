@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const sourceTabLink = document.getElementById("sourceTabLink");
   const docGithubBottom = document.getElementById("docGithubBottom");
 
-  const DEFAULT_REPO_URL = "https://github.com";
+  const DEFAULT_REPO_URL = "https://github.com" + "/lazeyka/lazeyka.github.io";
 
   // 1. Построение главной страницы из WIKI_DATA
   function renderHome() {
